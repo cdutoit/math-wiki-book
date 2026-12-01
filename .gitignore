@@ -12,3 +12,6 @@ build/
 *.synctex.gz
 *.toc
 /main.pdf
+
+# Claude Code personal settings (shared config in .claude/ is committed)
+.claude/settings.local.json
