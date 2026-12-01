@@ -61,8 +61,9 @@ chapters/
     matrices.tex
 figures/          Images; figures/template/ holds the template's title and chapter images
 web-extras/       Code and resources shown only on the website, by part
-web/              Website styling (site.css), search box (site.js), and
-                  latexml/LegrandOrangeBook.cls.ltxml, which stands in for the class on the web
+web/              Website styling (site.css), search box (site.js), a fallback maths
+                  font (fonts/), and latexml/LegrandOrangeBook.cls.ltxml, which stands
+                  in for the class on the web
 build/            Generated PDF and website (ignored by git)
 Makefile          Build commands
 setup.sh          Install the tools

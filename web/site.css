@@ -38,6 +38,16 @@ a, a:visited { color: var(--link); }
   display: block; font-size: 0.6em; text-transform: uppercase; letter-spacing: 0.08em;
 }
 
+/* Maths needs a font with OpenType maths tables, or brackets around matrices
+   don't stretch. Use the device's own (Apple: STIX Two Math, Windows: Cambria
+   Math); elsewhere download Latin Modern Math from web/fonts. */
+@font-face {
+  font-family: "Latin Modern Math";
+  src: local("Latin Modern Math"), url("fonts/latinmodern-math.otf") format("opentype");
+  font-display: swap;
+}
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+
 /* TikZ figures are black strokes; keep them readable in dark mode. */
 @media (prefers-color-scheme: dark) {
   .ltx_picture { filter: invert(0.88); }

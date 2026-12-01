@@ -43,6 +43,7 @@ web:
 	  --format=html5 --split --splitat=chapter --splitnaming=label \
 	  --navigationtoc=context --css=web/site.css --javascript=web/site.js \
 	  --dest=$(WEB_DIR)/index.html
+	mkdir -p $(WEB_DIR)/web/fonts && cp web/fonts/*.otf $(WEB_DIR)/web/fonts/
 	$(PAGEFIND) --site $(WEB_DIR) --root-selector .ltx_page_content --exclude-selectors math
 
 # The published site: the web pages plus the PDF, linked from the sidebar.
