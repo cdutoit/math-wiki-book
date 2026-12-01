@@ -57,6 +57,8 @@ chapters/
     centripetal-acceleration.tex
   probability-statistics/          Part II   labels: prob:...
     basic-probability.tex
+  linear-algebra/                  Part III  labels: linalg:...
+    matrices.tex
 figures/          Images; figures/template/ holds the template's title and chapter images
 web-extras/       Code and resources shown only on the website, by part
 web/              Website styling (site.css), search box (site.js), and

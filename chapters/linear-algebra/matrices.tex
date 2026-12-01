@@ -1,0 +1,344 @@
+\chapter{Matrices}
+\label{linalg:matrices}
+
+\assumes{Basic algebra, and solving a small system of linear equations by elimination (row reduction).}
+
+This chapter collects the basic rules of matrix algebra: what a matrix is, how to add and multiply matrices, the transpose and the inverse. Later chapters build on these towards the singular value decomposition (SVD).
+
+\section{Notation}
+\label{linalg:sec:notation}
+
+\begin{definition}[Matrix]
+An $m \times n$ \emph{matrix} is a rectangular array of numbers with $m$ rows and $n$ columns:
+\[
+A =
+\begin{bmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{bmatrix}.
+\]
+The number $a_{ij}$ in row $i$ and column $j$ is called an \emph{entry} (or element) of $A$. We also write $A = [a_{ij}]$.
+\end{definition}
+
+\noindent
+A matrix with a single column is a \textbf{column vector}, and one with a single row is a \textbf{row vector}:
+\[
+\mathbf{a} =
+\begin{bmatrix} a_1 \\ a_2 \\ a_3 \end{bmatrix}
+\quad\text{(column vector)},
+\qquad
+\begin{bmatrix} a_1 & a_2 & a_3 \end{bmatrix}
+\quad\text{(row vector)}.
+\]
+A matrix with as many rows as columns ($n \times n$) is \textbf{square}. Two square matrices appear everywhere:
+the \textbf{zero matrix} $0$, with every entry $0$, and the \textbf{identity matrix} $I_n$ (or just $I$), with $1$ on the diagonal and $0$ elsewhere:
+\[
+I_3 =
+\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}.
+\]
+
+\section{Equality of matrices}
+\label{linalg:sec:equality}
+
+\begin{definition}[Equal matrices]
+Two $m \times n$ matrices $A$ and $B$ are \emph{equal}, $A = B$, if $a_{ij} = b_{ij}$ for every $i$ and $j$.
+\end{definition}
+
+\noindent
+Matrices of different sizes are never equal, and matrices of the same size are equal only if every entry matches:
+\[
+\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}
+\neq
+\begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix},
+\qquad
+\begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}
+\neq
+\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix},
+\qquad
+\begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}
+=
+\begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}.
+\]
+
+\section{Addition and scalar multiplication}
+\label{linalg:sec:addition}
+
+\begin{definition}[Matrix addition]
+If $A$ and $B$ are both $m \times n$, their \emph{sum} $A + B$ is the $m \times n$ matrix with entries $a_{ij} + b_{ij}$. Matrices of different sizes cannot be added.
+\end{definition}
+
+\begin{example}
+Add entry by entry:
+\[
+\begin{bmatrix}
+1 & 2 & 3 \\
+6 & 7 & 8 \\
+1 & 2 & 4
+\end{bmatrix}
++
+\begin{bmatrix}
+1 & 3 & 2 \\
+1 & 1 & 1 \\
+2 & 3 & 2
+\end{bmatrix}
+=
+\begin{bmatrix}
+1+1 & 2+3 & 3+2 \\
+6+1 & 7+1 & 8+1 \\
+1+2 & 2+3 & 4+2
+\end{bmatrix}
+=
+\begin{bmatrix}
+2 & 5 & 5 \\
+7 & 8 & 9 \\
+3 & 5 & 6
+\end{bmatrix}.
+\]
+\end{example}
+
+\begin{definition}[Scalar multiplication]
+If $k$ is a number (a \emph{scalar}) and $A$ is a matrix, $kA$ is the matrix with entries $k\,a_{ij}$:
+\[
+kA =
+\begin{bmatrix}
+k a_{11} & k a_{12} \\
+k a_{21} & k a_{22}
+\end{bmatrix}
+\quad\text{for a $2 \times 2$ matrix $A$.}
+\]
+\end{definition}
+
+\begin{example}
+\[
+2
+\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
+=
+\begin{bmatrix} 2 \times 1 & 2 \times 2 \\ 2 \times 3 & 2 \times 4 \end{bmatrix}
+=
+\begin{bmatrix} 2 & 4 \\ 6 & 8 \end{bmatrix}.
+\]
+\end{example}
+
+\begin{theorem}[Properties of addition and scalar multiplication]
+\label{linalg:thm:addition}
+Let $A$, $B$ and $C$ be matrices of the same size, and let $k$, $k_1$ and $k_2$ be scalars. Then
+\begin{align*}
+A + B &= B + A, \\
+A + (B + C) &= (A + B) + C, \\
+A + 0 &= A, \\
+k_1 (k_2 A) &= (k_1 k_2) A, \\
+1A &= A, \\
+k (A + B) &= kA + kB, \\
+(k_1 + k_2) A &= k_1 A + k_2 A.
+\end{align*}
+\end{theorem}
+
+\noindent
+Each rule holds because it holds for every entry separately, where it is an ordinary rule of arithmetic.
+
+\section{Matrix multiplication}
+\label{linalg:sec:multiplication}
+
+The product $AB$ is defined only when the \emph{inner} sizes match: the number of columns of $A$ must equal the number of rows of $B$.
+\[
+\underbrace{A}_{m \times n}\;\underbrace{B}_{n \times k}
+=
+\underbrace{AB}_{m \times k}
+\]
+The outer sizes give the size of the answer.
+
+\begin{definition}[Matrix product]
+If $A$ is $m \times n$ and $B$ is $n \times k$, then $AB$ is the $m \times k$ matrix whose $(i,j)$ entry is row $i$ of $A$ times column $j$ of $B$:
+\begin{equation}
+(AB)_{ij} = a_{i1} b_{1j} + a_{i2} b_{2j} + \cdots + a_{in} b_{nj} = \sum_{p=1}^{n} a_{ip}\, b_{pj}.
+\label{linalg:eq:product}
+\end{equation}
+\end{definition}
+
+\noindent
+For a $2 \times 3$ matrix times a $3 \times 3$ matrix, the first row of the answer is
+\[
+\begin{bmatrix}
+a_{11} & a_{12} & a_{13} \\
+a_{21} & a_{22} & a_{23}
+\end{bmatrix}
+\begin{bmatrix}
+b_{11} & b_{12} & b_{13} \\
+b_{21} & b_{22} & b_{23} \\
+b_{31} & b_{32} & b_{33}
+\end{bmatrix}
+=
+\begin{bmatrix}
+a_{11} b_{11} + a_{12} b_{21} + a_{13} b_{31} & a_{11} b_{12} + a_{12} b_{22} + a_{13} b_{32} & \cdots \\
+\vdots & \vdots &
+\end{bmatrix},
+\]
+and the answer is $2 \times 3$.
+
+\begin{example}
+\label{linalg:ex:product}
+Using \eqref{linalg:eq:product}:
+\[
+\begin{bmatrix} 4 & 7 \\ 3 & 5 \end{bmatrix}
+\begin{bmatrix} 9 & -2 \\ 6 & 8 \end{bmatrix}
+=
+\begin{bmatrix}
+4 \cdot 9 + 7 \cdot 6 & 4 \cdot (-2) + 7 \cdot 8 \\
+3 \cdot 9 + 5 \cdot 6 & 3 \cdot (-2) + 5 \cdot 8
+\end{bmatrix}
+=
+\begin{bmatrix} 78 & 48 \\ 57 & 34 \end{bmatrix}.
+\]
+\end{example}
+
+\noindent
+\textbf{Order matters.} Multiplying the same two matrices the other way round gives a different answer:
+\[
+\begin{bmatrix} 9 & -2 \\ 6 & 8 \end{bmatrix}
+\begin{bmatrix} 4 & 7 \\ 3 & 5 \end{bmatrix}
+=
+\begin{bmatrix} 30 & 53 \\ 48 & 82 \end{bmatrix}.
+\]
+So in general $AB \neq BA$. (If $A$ is $2 \times 3$ and $B$ is $3 \times 3$, then $BA$ is not even defined.)
+
+\begin{theorem}[Properties of matrix multiplication]
+\label{linalg:thm:multiplication}
+Let $A$, $B$ and $C$ have sizes for which the products below are defined, and let $k$ be a scalar. Then
+\begin{align*}
+A(BC) &= (AB)C && \text{(associative law)} \\
+A(B + C) &= AB + AC && \text{(left distributive law)} \\
+(B + C)A &= BA + CA && \text{(right distributive law)} \\
+k(AB) &= (kA)B = A(kB), \\
+I_m A &= A = A I_n && \text{for $A$ of size $m \times n$.}
+\end{align*}
+In general, however, $AB \neq BA$.
+\end{theorem}
+
+\section{The transpose}
+\label{linalg:sec:transpose}
+
+\begin{definition}[Transpose]
+The \emph{transpose} of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^T$ whose rows are the columns of $A$: $(A^T)_{ij} = a_{ji}$.
+\end{definition}
+
+\begin{example}
+\[
+\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}^T
+=
+\begin{bmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{bmatrix}.
+\]
+\end{example}
+
+\begin{theorem}[Properties of the transpose]
+\label{linalg:thm:transpose}
+For matrices $A$ and $B$ of suitable sizes and a scalar $k$:
+\begin{align*}
+(A^T)^T &= A, \\
+(A + B)^T &= A^T + B^T, \\
+(kA)^T &= k A^T, \\
+(AB)^T &= B^T A^T.
+\end{align*}
+\end{theorem}
+
+\noindent
+Note the reversed order in the last rule: the transpose of a product is the product of the transposes \emph{in the opposite order}.
+
+\section{The inverse of a matrix}
+\label{linalg:sec:inverse}
+
+\begin{definition}[Invertible matrix]
+An $n \times n$ matrix $A$ is \emph{invertible} if there is an $n \times n$ matrix $C$ with
+\[
+CA = I \quad\text{and}\quad AC = I.
+\]
+Then $C$ is the \emph{inverse} of $A$, written $A^{-1}$, so that
+\begin{equation}
+A^{-1} A = I \quad\text{and}\quad A A^{-1} = I.
+\label{linalg:eq:inverse}
+\end{equation}
+A matrix that is not invertible is called \emph{singular}.
+\end{definition}
+
+\noindent
+The inverse is unique when it exists: if $C$ and $D$ are both inverses of $A$, then $C = CI = C(AD) = (CA)D = ID = D$.
+
+\begin{theorem}[Inverse of a $2 \times 2$ matrix]
+\label{linalg:thm:inverse-2x2}
+Let $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$. If $ad - bc \neq 0$, then $A$ is invertible and
+\begin{equation}
+A^{-1} = \frac{1}{ad - bc}
+\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}.
+\label{linalg:eq:inverse-2x2}
+\end{equation}
+If $ad - bc = 0$, then $A$ is not invertible.
+\end{theorem}
+
+\noindent
+The number $ad - bc$ is the \textbf{determinant} of $A$, written $\det A$. So a $2 \times 2$ matrix is invertible exactly when $\det A \neq 0$.
+
+\begin{example}
+For $A = \begin{bmatrix} 2 & 5 \\ -3 & -7 \end{bmatrix}$, $\det A = 2(-7) - 5(-3) = 1$, so
+\[
+A^{-1} = \frac{1}{1}\begin{bmatrix} -7 & -5 \\ 3 & 2 \end{bmatrix}
+= \begin{bmatrix} -7 & -5 \\ 3 & 2 \end{bmatrix}.
+\]
+Check: $A A^{-1} = \begin{bmatrix} 2(-7) + 5(3) & 2(-5) + 5(2) \\ -3(-7) - 7(3) & -3(-5) - 7(2) \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.
+\end{example}
+
+\begin{theorem}[Solving $A\mathbf{x} = \mathbf{b}$]
+\label{linalg:thm:unique-solution}
+If $A$ is an invertible $n \times n$ matrix, then for each $\mathbf{b}$ in $\mathbb{R}^n$ the equation $A\mathbf{x} = \mathbf{b}$ has the unique solution
+\[
+\mathbf{x} = A^{-1}\mathbf{b}.
+\]
+\end{theorem}
+
+\noindent
+\emph{Why:} $\mathbf{x} = A^{-1}\mathbf{b}$ is a solution because $A(A^{-1}\mathbf{b}) = I\mathbf{b} = \mathbf{b}$. And any solution must be this one: multiplying $A\mathbf{x} = \mathbf{b}$ on the left by $A^{-1}$ gives $\mathbf{x} = A^{-1}\mathbf{b}$.
+
+\begin{theorem}[Properties of the inverse]
+\label{linalg:thm:inverse-properties}
+If $A$ and $B$ are invertible $n \times n$ matrices, then
+\begin{align*}
+(A^{-1})^{-1} &= A, \\
+(AB)^{-1} &= B^{-1} A^{-1}, \\
+(A^T)^{-1} &= (A^{-1})^T.
+\end{align*}
+\end{theorem}
+
+\noindent
+As with the transpose, the inverse of a product reverses the order: $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$.
+
+\subsection*{Finding $A^{-1}$ by row reduction}
+
+Formula \eqref{linalg:eq:inverse-2x2} only works for $2 \times 2$ matrices. For any size, use row reduction.
+
+\begin{theorem}[Algorithm for finding $A^{-1}$]
+\label{linalg:thm:inverse-algorithm}
+Row reduce the augmented matrix $\begin{bmatrix} A & I \end{bmatrix}$. If $A$ is row equivalent to $I$, then $\begin{bmatrix} A & I \end{bmatrix}$ is row equivalent to $\begin{bmatrix} I & A^{-1} \end{bmatrix}$. Otherwise, $A$ does not have an inverse.
+\end{theorem}
+
+\begin{example}
+Find the inverse of $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$.
+\begin{align*}
+\left[\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 3 & 4 & 0 & 1 \end{array}\right]
+&\xrightarrow{R_2 - 3R_1}
+\left[\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 0 & -2 & -3 & 1 \end{array}\right] \\
+&\xrightarrow{-\frac{1}{2}R_2}
+\left[\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 0 & 1 & \frac{3}{2} & -\frac{1}{2} \end{array}\right]
+\xrightarrow{R_1 - 2R_2}
+\left[\begin{array}{cc|cc} 1 & 0 & -2 & 1 \\ 0 & 1 & \frac{3}{2} & -\frac{1}{2} \end{array}\right]
+\end{align*}
+So $A^{-1} = \begin{bmatrix} -2 & 1 \\ \frac{3}{2} & -\frac{1}{2} \end{bmatrix}$, which matches \eqref{linalg:eq:inverse-2x2} with $\det A = 1 \cdot 4 - 2 \cdot 3 = -2$.
+\end{example}
+
+\section{Looking ahead}
+\label{linalg:sec:ahead}
+
+The singular value decomposition writes any $m \times n$ matrix as $A = U \Sigma V^T$. Every piece of that formula uses the rules above: matrix products, the transpose, and (for the square matrices $U$ and $V$) the inverse, which for them turns out to be just the transpose. Still to come on the way there: orthogonal matrices, determinants of larger matrices, and eigenvalues and eigenvectors of symmetric matrices.
