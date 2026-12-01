@@ -164,3 +164,47 @@ by Mathias Legrand and Vel, v3.1, licensed under
 free to use and adapt with attribution, but **not for commercial use**, and
 adaptations of the template must keep the same licence. The class file is kept
 unmodified so it can be updated; customise in `main.tex` and `preamble.tex`.
+
+## Git workflow
+
+The usual life of a change, from branch to merged PR:
+
+```bash
+git switch main && git pull           # start from the latest main
+git switch -c <branch>                # create a branch and switch to it
+git add <files> && git commit -m "…"  # commit; one topic per branch
+
+git fetch                             # update origin/* (never touches your files)
+git log --oneline HEAD..origin/main   # what main has that you don't
+git rebase origin/main                # or: git merge origin/main (no need to switch to main)
+
+./build.sh                            # check the PDF and website still build
+git diff origin/main...HEAD           # review what the PR will contain
+
+git push -u origin HEAD               # publish the branch; -u makes plain `git push` work later
+gh pr create --fill                   # or use the link the push prints
+git push                              # later commits update the PR automatically
+```
+
+After the PR is merged:
+
+```bash
+git push origin --delete <branch>     # or "Delete branch" on the PR page
+git switch main && git pull
+git branch -d <branch>                # -D if it was squash- or rebase-merged
+git fetch --prune                     # drop stale origin/<branch> references
+```
+
+**Good to know**
+
+- **fetch vs pull:** `git fetch` only downloads and updates `origin/main`;
+  `git pull` is a fetch plus a merge into your current branch.
+- **switch vs checkout:** `git switch` changes branches and `git restore`
+  discards file changes; `git checkout` is the older command that does both.
+- **A PR follows a branch name on GitHub**, not specific commits. Pushing to
+  the branch updates the PR, and deleting the branch closes it.
+- Only rebase commits you haven't pushed yet.
+- *"Up to date with 'origin/main'"* is only as fresh as your last `git fetch`.
+  *"Ahead by N"* means push, and *"behind by N"* means pull.
+- `.claude/` holds shared Claude Code config (committed);
+  `.claude/settings.local.json` is personal and ignored.
